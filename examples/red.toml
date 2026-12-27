@@ -1,0 +1,18 @@
+# Applies to the main workspace test step. Keep Red's later keyboard and
+# search checks, which use the executables built by that step.
+required_bins = ["red:bin:red", "red-fff-parity:bin:red-fff-parity"]
+always_run = ["red:test:rpc_connection"]
+
+[[runtime]]
+target = "red:test:detach"
+binaries = ["red:bin:red"]
+
+[[runtime]]
+target = "red:test:terminal_exit"
+# Older revisions predate the embedded terminal.
+if_present = true
+binaries = ["red:bin:red"]
+
+[[runtime]]
+target = "red:test:editing"
+inputs = ["tests/fixtures/**"]
